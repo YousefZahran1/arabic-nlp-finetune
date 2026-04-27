@@ -1,0 +1,30 @@
+base_model: inceptionai/jais-590m
+trust_remote_code: true
+task: sequence-classification
+num_labels: 3            # negative / neutral / positive
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: ["q_proj", "v_proj"]
+
+training:
+  output_dir: checkpoints/jais-590m-saudi-sentiment
+  per_device_train_batch_size: 16
+  per_device_eval_batch_size: 32
+  learning_rate: 2.0e-4
+  num_train_epochs: 3
+  warmup_ratio: 0.06
+  weight_decay: 0.01
+  fp16: true
+  logging_steps: 25
+  evaluation_strategy: epoch
+  save_strategy: epoch
+  load_best_model_at_end: true
+  metric_for_best_model: macro_f1
+  greater_is_better: true
+
+wandb:
+  project: arabic-saudi-sentiment
+  run_name: jais-590m-lora-r16

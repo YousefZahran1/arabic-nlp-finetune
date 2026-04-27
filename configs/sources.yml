@@ -1,0 +1,12 @@
+# Sources for the Saudi-dialect tweet / news corpus.
+# Replace placeholder URLs with real RSS feeds and scrapy spiders.
+sources:
+  - name: aljazeera-arabic
+    type: rss
+    url: https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9
+    language: ar
+  - name: al-sharq-al-awsat
+    type: rss
+    url: https://aawsat.com/feed
+    language: ar
+sample_size: 1000
