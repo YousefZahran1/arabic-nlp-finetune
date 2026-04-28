@@ -58,6 +58,21 @@ python -m src.eval.run_eval data/test.parquet
 - [x] Tests for the data pipeline
 - [x] Dockerfile + CI
 
+## v0.1 zero-shot baseline (mDeBERTa-v3-XNLI on the 20-example seed)
+
+`python -m src.eval.zero_shot_baseline data/seed_corpus.jsonl` runs
+`MoritzLaurer/mDeBERTa-v3-base-mnli-xnli` (CPU, ~500MB download) zero-shot on
+the Saudi-context seed corpus and reports:
+
+```
+macro-F1 = 0.694    95% CI [0.503, 0.882]    n = 20
+```
+
+This is the number a fine-tuned LoRA adapter has to beat. The wide CI is honest
+about what 20 examples can prove — the corpus growth path in `docs/ROADMAP.md`
+targets ~10k labelled examples before the fine-tune comparison is statistically
+meaningful.
+
 ## What's planned
 See `docs/ROADMAP.md`. Notable: full Saudi-dialect tweet corpus (50k examples), model card + dataset card on HF Hub, Gradio demo space, LinkedIn write-up.
 
