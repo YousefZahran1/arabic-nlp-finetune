@@ -17,7 +17,6 @@ import json
 from datetime import datetime, timezone
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 LABEL_NAMES = {0: "negative", 1: "neutral", 2: "positive"}
@@ -72,7 +71,7 @@ def main() -> None:
     from .run_eval import bootstrap_macro_f1  # type: ignore
 
     f1, lo, hi = bootstrap_macro_f1(df["label"].to_numpy(), df["pred"].to_numpy(), n=500)
-    print(f"\nZero-shot baseline:")
+    print("\nZero-shot baseline:")
     print(f"  macro_F1 = {f1:.3f}  95% CI [{lo:.3f}, {hi:.3f}]  n={len(df)}")
     print(f"  predictions: {out_csv}")
     print(

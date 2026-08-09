@@ -5,10 +5,8 @@ without pulling torch/transformers/peft.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
 
-
-def run(cfg) -> None:  # noqa: ANN001
+def run(cfg) -> None:
     """Run fine-tuning. Stub for the CI version; the real implementation
     requires GPU + the full corpus."""
     print("[runner] would now: load tokenizer, build dataset, attach LoRA, Trainer.train()")

@@ -13,4 +13,4 @@ wandb>=0.17
 scikit-learn>=1.4
 gradio>=4.36
 pytest>=8.1
-ruff>=0.4
+ruff==0.16.2
